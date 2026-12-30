@@ -3,16 +3,18 @@
 [core]
   editor = nvim
   pager = delta
+  excludesfile = ~/.config/git/ignore
 
 [interactive]
     diffFilter = delta --color-only
 
 [merge]
-    conflictstyle = diff3
+    conflictstyle = zdiff3
 	ff = no
 
 [diff]
 	colorMoved = plain
+	colorMovedWS = allow-indentation-change
 	mnemonicPrefix = true
 	renames = true
 	algorithm = histogram
@@ -94,6 +96,13 @@
 	autoupdate = true
 [pull]
 	rebase = true
+[rebase]
+	autoSquash = true
+	autoStash = true
+[init]
+	defaultBranch = main
+[help]
+	autocorrect = prompt
 
 [alias]
 	ui = !gitui
