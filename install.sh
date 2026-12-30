@@ -1,9 +1,9 @@
 #!/bin/bash
 
-set -e
+set -euo pipefail
 
 # install brew
-if [ ! $(which brew) ]; then
+if ! command -v brew >/dev/null 2>&1; then
 	echo "installing brew..."
 	bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
 fi
@@ -31,21 +31,28 @@ bash ./update_config.sh
 #  fish
 #
 echo "configuring fish"
-chsh -s $(which fish)
-echo $(which fish) >> /etc/shells
+FISH_BIN="$(command -v fish)"
+if ! grep -qxF "$FISH_BIN" /etc/shells; then
+	echo "$FISH_BIN" | sudo tee -a /etc/shells >/dev/null
+fi
+if [ "${SHELL:-}" != "$FISH_BIN" ]; then
+	chsh -s "$FISH_BIN"
+fi
 echo "set fish as default shell"
 echo "install fisher"
-curl -sL https://raw.githubusercontent.com/jorgebucaran/fisher/main/functions/fisher.fish | source
-fisher install jorgebucaran/fisher
-fisher install jorgebucaran/nvm.fish
-fisher install PatrickF1/fzf.fish
+fish -c '
+	curl -sL https://raw.githubusercontent.com/jorgebucaran/fisher/main/functions/fisher.fish | source
+	fisher install jorgebucaran/fisher
+	fisher install jorgebucaran/nvm.fish
+	fisher install PatrickF1/fzf.fish
+'
 echo "fish is ready"
 
 #
 #  screenshots
 #
-mkdir -p ~/Screenshots
-defaults write com.apple.screencapture ~/Screenshots
+mkdir -p "$HOME/Screenshots"
+defaults write com.apple.screencapture location "$HOME/Screenshots"
 
 echo "done"
 

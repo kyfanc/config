@@ -1,4 +1,6 @@
-#/bin/bash
+#!/usr/bin/env bash
+
+set -euo pipefail
 
 # ts/js
 npm install -g typescript-language-server typescript

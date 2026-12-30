@@ -1,37 +1,31 @@
 #!/bin/bash
 
-set -e
+set -euo pipefail
 
-link_file ()
-{
-	src=$1
-	dst=$2
-	echo "linking $src as $dst"
-	ln -sf "$src" "$dst"
-}
+REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
-link_folder()
+link_path()
 {
-	src=$1
-	dst=$2
+	local src=$1
+	local dst=$2
 	echo "linking $src as $dst"
-	ln -sf "$src" "$dst"
+	ln -sfn "$src" "$dst"
 }
 
 echo "updating configs"
-mkdir -p ~/.config
+mkdir -p "$HOME/.config"
 
-link_file $(pwd)/.gitconfig ~/.gitconfig
-link_file $(pwd)/.ripgreprc ~/.ripgreprc
-mkdir -p ~/.config/fish
-link_file $(pwd)/fish/config.fish ~/.config/fish/config.fish
-link_folder $(pwd)/fish/functions ~/.config/fish/
-link_file $(pwd)/starship/starship.toml ~/.config/starship.toml
-link_folder $(pwd)/alacritty ~/.config/
-link_folder $(pwd)/ghostty ~/.config/
-link_folder $(pwd)/helix ~/.config/
-link_folder $(pwd)/zellij ~/.config/
-link_folder $(pwd)/gitui ~/.config/
-link_folder $(pwd)/bat ~/.config/
+link_path "$REPO_DIR/.gitconfig" "$HOME/.gitconfig"
+link_path "$REPO_DIR/.ripgreprc" "$HOME/.ripgreprc"
+mkdir -p "$HOME/.config/fish"
+link_path "$REPO_DIR/fish/config.fish" "$HOME/.config/fish/config.fish"
+link_path "$REPO_DIR/fish/functions" "$HOME/.config/fish/functions"
+link_path "$REPO_DIR/starship/starship.toml" "$HOME/.config/starship.toml"
+link_path "$REPO_DIR/ghostty" "$HOME/.config/ghostty"
+link_path "$REPO_DIR/helix" "$HOME/.config/helix"
+link_path "$REPO_DIR/nvim" "$HOME/.config/nvim"
+link_path "$REPO_DIR/zellij" "$HOME/.config/zellij"
+link_path "$REPO_DIR/gitui" "$HOME/.config/gitui"
+link_path "$REPO_DIR/bat" "$HOME/.config/bat"
 
 echo "all configs are updated"
