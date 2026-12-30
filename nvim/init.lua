@@ -20,7 +20,7 @@ vim.opt.ignorecase = true
 vim.opt.smartcase = true
 vim.opt.hlsearch = true
 vim.opt.number = true
-vim.wo.relativenumber = true
+vim.opt.relativenumber = true
 vim.opt.signcolumn = "yes"
 vim.opt.list = true
 vim.opt.listchars = 'tab:^ ,nbsp:¬,extends:»,precedes:«,trail:•'
@@ -152,7 +152,6 @@ autocmd({ "BufRead", "BufNewFile" }, {
 -- Initialize plugins
 require("mini.comment").setup()
 require("mini.completion").setup()
-require("mini.diff").setup()
 require('mini.extra').setup({})
 require("mini.files").setup()
 require("mini.git").setup()
