@@ -10,7 +10,9 @@ fish_add_path ~/.cargo/bin
 fish_add_path ~/.local/bin
 
 # add custom fish function folder
-set -Up fish_function_path ~/.config/fish/functions/custom
+if not contains -- ~/.config/fish/functions/custom $fish_function_path
+    set -gp fish_function_path ~/.config/fish/functions/custom
+end
 
 # key-bind
 # avoid accidentally killing fish shell
@@ -21,14 +23,14 @@ alias ls "eza --all --long --group --group-directories-first --icons --header --
 alias e "nvim"
 
 # editor
-set -Ux EDITOR nvim
-set -Ux VISUAL nvim
+set -gx EDITOR nvim
+set -gx VISUAL nvim
 
 # brew
-set -Ux HOMEBREW_NO_AUTO_UPDATE 1
+set -gx HOMEBREW_NO_AUTO_UPDATE 1
 
 # rg config path
-set -Ux RIPGREP_CONFIG_PATH ~/.ripgreprc
+set -gx RIPGREP_CONFIG_PATH ~/.ripgreprc
 
 # env specific config
 if test -e ~/.config/fish/config.custom.fish

@@ -20,8 +20,8 @@ function up-or-search -d "Depending on cursor position and current mode, either 
 
     switch $lineno
         case 1
+            history merge # merge history from other panes before searching
             commandline -f history-search-backward
-            history merge # <-- ADDED THIS
 
         case '*'
             commandline -f up-line
