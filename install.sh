@@ -2,6 +2,8 @@
 
 set -euo pipefail
 
+REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
 # install brew
 if ! command -v brew >/dev/null 2>&1; then
 	echo "installing brew..."
@@ -11,21 +13,26 @@ fi
 #
 # install brew packages
 #
-brew bundle install --file=brewfile
+for bf in "$REPO_DIR/brewfile" "$REPO_DIR/brewfile.work" "$HOME/.brewfile.local"; do
+	if [ -f "$bf" ]; then
+		echo "installing packages from $bf"
+		brew bundle install --file="$bf"
+	fi
+done
 brew install --no-quarantine --cask ghostty
 
 #
 # zellij plugins
 #
 echo "downloading zellij plugins"
-mkdir -p zellij/plugins
-curl -L https://github.com/dj95/zjstatus/releases/download/v0.20.2/zjstatus.wasm > zellij/plugins/zjstatus.wasm
+mkdir -p "$REPO_DIR/zellij/plugins"
+curl -L https://github.com/dj95/zjstatus/releases/download/v0.20.2/zjstatus.wasm > "$REPO_DIR/zellij/plugins/zjstatus.wasm"
 echo "zellij plugins are downloaded"
 echo "!! ACTION_ITEM: might require granting permission on first launch!"
 
 echo "all tools are installed"
 
-bash ./update_config.sh
+bash "$REPO_DIR/update_config.sh"
 
 #
 #  fish
@@ -53,6 +60,17 @@ echo "fish is ready"
 #
 mkdir -p "$HOME/Screenshots"
 defaults write com.apple.screencapture location "$HOME/Screenshots"
+
+#
+#  work post-install hooks
+#
+if [ -d "$REPO_DIR/install.work.d" ]; then
+	for hook in "$REPO_DIR/install.work.d/"*.sh; do
+		[ -f "$hook" ] || continue
+		echo "running work install hook: $hook"
+		bash "$hook"
+	done
+fi
 
 echo "done"
 
