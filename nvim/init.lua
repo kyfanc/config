@@ -101,6 +101,9 @@ vim.lsp.enable({
   "roslyn_ls",
   "pyright",
   "ruff",
+  "dockerls",
+  "jsonls",
+  "taplo",
 })
 
 -- LSP Attach Hook: Buffer-local keybindings and Inlay Hints
@@ -138,10 +141,11 @@ autocmd('LspAttach', {
   end,
 })
 
--- Auto-enable TreeSitter for Helm
+-- Auto-enable TreeSitter highlighting for filetypes with installed parsers
 autocmd("FileType", {
-  pattern = { "helm" },
-  callback = function() vim.treesitter.start() end,
+  callback = function()
+    pcall(vim.treesitter.start)
+  end,
 })
 
 autocmd({ "BufRead", "BufNewFile" }, {
@@ -150,12 +154,14 @@ autocmd({ "BufRead", "BufNewFile" }, {
 })
 
 -- Initialize plugins
+require("mini.bufremove").setup()
 require("mini.comment").setup()
 require("mini.completion").setup()
 require('mini.extra').setup({})
 require("mini.files").setup()
 require("mini.git").setup()
 require("mini.icons").setup()
+require("mini.indentscope").setup()
 require("mini.move").setup()
 require("mini.pick").setup()
 require("mini.statusline").setup()
@@ -167,7 +173,8 @@ require("iwe").setup()
 
 -- Install parsers
 require("nvim-treesitter").install({
-  "helm", "gotmpl", "yaml", "python", "c_sharp", "go", "bash", "rust"
+  "helm", "gotmpl", "yaml", "python", "c_sharp", "go", "bash", "rust",
+  "hcl", "terraform", "dockerfile", "toml", "json", "groovy"
 })
 
 require("helm-ls").setup {
@@ -201,6 +208,7 @@ require("which-key").add({
   { "<leader>]", ":bn<cr>", desc = "Go to next buffer" },
 -- Buffer & Window Management
   { "<leader>b", group = "Buffer/Window", mode = "n" },
+  { "<leader>bd", function() MiniBufremove.delete(0, false) end, desc = "Delete Current Buffer", mode = "n" },
   { "<leader>bo", "<cmd>%bd|e#|bd#<cr>", desc = "Close All Other Buffers", mode = "n" },
   { "<leader>bn", "<cmd>bnext<cr>", desc = "Next Buffer", mode = "n" },
   { "<leader>bp", "<cmd>bprevious<cr>", desc = "Previous Buffer", mode = "n" },
