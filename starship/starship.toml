@@ -1,2 +1,37 @@
+command_timeout = 500
+right_format = "$time"
+
 [kubernetes]
+disabled = false
+
+[time]
+disabled = false
+utc_time_offset = "0"
+time_format = "%H:%M:%S UTC"
+format = "[$time]($style)"
+style = "dimmed yellow"
+
+[status]
+disabled = false
+map_symbol = true
+
+[direnv]
+disabled = false
+
+[jobs]
+disabled = false
+number_threshold = 1
+
+[cmd_duration]
+min_time = 2000
+format = "took [$duration]($style) "
+
+[terraform]
+disabled = false
+format = "via [$symbol$workspace]($style) "
+
+[aws]
+disabled = false
+
+[gcloud]
 disabled = false
