@@ -5,7 +5,7 @@ layout {
             plugin location="file:~/.config/zellij/plugins/zjstatus.wasm"  {
                 format_left   "{tabs}"
                 format_center ""
-                format_right  "{mode} {datetime}"
+                format_right  "{mode} {datetime}{command_utc}"
                 format_space  ""
 
                 border_enabled  "false"
@@ -16,12 +16,20 @@ layout {
                 mode_normal  " {name} "
                 mode_locked  "#[fg=#868715,bold] {name} "
 
-                tab_normal   " {index}: {name} "
-                tab_active   "#[fg=#868715,bold] {index}: {name} "
+                tab_normal         " {index}: {name} "
+                tab_normal_sync    " {index}: {name}{sync_indicator} "
+                tab_active         "#[fg=#868715,bold] {index}: {name} "
+                tab_active_sync    "#[fg=#868715,bold] {index}: {name}{sync_indicator} "
+                tab_sync_indicator "#[fg=#fb4934,bold] [SYNC]"
 
-                datetime        "{format} "
-                datetime_format "%A, %d %b %Y %H:%M"
+                datetime          "{format} "
+                datetime_format   "%A, %d %b %Y %H:%M"
                 datetime_timezone "Asia/Hong_Kong"
+
+                command_utc_command     "date -u +%H:%M"
+                command_utc_format      "#[fg=#928374]({stdout} UTC) "
+                command_utc_interval    "30"
+                command_utc_rendermode  "static"
             }
         }
     }
