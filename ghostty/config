@@ -9,3 +9,10 @@ copy-on-select = clipboard
 # 1GB
 scrollback-limit = 1073741824
 
+shell-integration = fish
+confirm-close-surface = true
+quick-terminal-position = top
+quick-terminal-autohide = true
+# Optional global hotkey to toggle Ghostty quick terminal:
+# keybind = global:ctrl+grave_accent=toggle_quick_terminal
+
