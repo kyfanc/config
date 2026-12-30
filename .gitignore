@@ -5,3 +5,8 @@ zellij/plugins/*
 fish/functions/*.fish
 # fish env specific configs
 fish/config.custom.fish
+# machine-local overrides (Layer 3 - never commit)
+brewfile.local
+fish/conf.d/99-local.fish
+ghostty/config.local
+git/local.gitconfig
