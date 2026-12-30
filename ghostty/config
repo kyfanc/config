@@ -16,3 +16,6 @@ quick-terminal-autohide = true
 # Optional global hotkey to toggle Ghostty quick terminal:
 # keybind = global:ctrl+grave_accent=toggle_quick_terminal
 
+config-file = ?config.work
+config-file = ?config.local
+
